@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PatchCatalog {
+  id         String   @id @default(cuid())
+  version    String   @unique
+  exportedAt DateTime?
+  createdAt  DateTime @default(now())
+}
+
+model BaseItem {
+  id          String   @id @default(cuid())
+  patchVersion String
+  key         String
+  name        String
+  itemClass   String
+  category    String
+  dropLevel   Int?
+  width       Int?
+  height      Int?
+  tagsJson    Json
+  propertiesJson Json
+  iconPath    String?
+
+  @@unique([patchVersion, key])
+  @@index([name])
+  @@index([itemClass])
+  @@index([category])
+  @@index([patchVersion])
+}
+
+model ItemModPool {
+  id           String @id @default(cuid())
+  patchVersion String
+  baseKey      String
+  modGroup     String
+  modKeysJson  Json
+
+  @@unique([patchVersion, baseKey, modGroup])
+  @@index([patchVersion])
+  @@index([baseKey])
+  @@index([modGroup])
+}
+
+model SkillGem {
+  id             String @id @default(cuid())
+  patchVersion  String
+  key           String
+  name          String
+  tagsJson       Json
+  gemTypesJson   Json
+  requirementsJson Json
+  iconPath       String?
+
+  @@unique([patchVersion, key])
+  @@index([name])
+  @@index([patchVersion])
+}
